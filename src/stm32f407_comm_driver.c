@@ -82,7 +82,9 @@ void Send_Byte(char *text, USART_TypeDef *usart_type,
 
 }
 
-void SPI_init(SPI_TypeDef *SPI_type,GPIO_TypeDef *port, uint8_t pin, uint8_t master_slave){
+void SPI_init(SPI_TypeDef *SPI_type,GPIO_TypeDef *port, 
+    uint8_t pin, uint16_t master_slave, uint16_t data_frame_format,
+    uint16_t bit_direction){
     // SPI (Serial Peripheral Interface): Like UART, it sends data one bit at a time. The main difference
     // is that SPI has a separate-clock wire. STM32 generates the clock, 
     // and the other chip uses it to know when to read each bit. 
@@ -127,8 +129,18 @@ void SPI_init(SPI_TypeDef *SPI_type,GPIO_TypeDef *port, uint8_t pin, uint8_t mas
         GPIO_PORT_OUTPUT_SPEED_HIGH,GPIO_PORT_PULLUP_PULLDOWN_NO,
         GPIO_ALTERNATE_FUNC_AF6);
     }
+    uint16_t MASK_frame;
+    SPI_type -> CR1 &= ~(1u << 2);
+    SPI_type -> CR1 |= (master_slave << 2);
 
-     
-    
+    if(data_frame_format == 8) MASK_frame = (0 << 11);
+    else if(data_frame_format == 16) MASK_frame = (1 << 11);
+    else return;
+
+    SPI_type -> CR1 &= ~(1u << 11);
+    SPI_type -> CR1 |= MASK_frame;
+
+    SPI_type -> CR1 &= ~(1u << 7);
+    SPI_type -> CR1 |= (bit_direction << 7);
 
 }

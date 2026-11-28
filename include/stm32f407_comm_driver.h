@@ -4,6 +4,9 @@
 #define SPI_MASTER      1u
 #define SPI_SLAVE       0u
 
+#define MSB             0u
+#define LSB             1u
+
 void USART_init(USART_TypeDef *usart_type, GPIO_TypeDef *port,
     uint8_t pin);
 
