@@ -1,5 +1,9 @@
 #include "stm32f407xx.h"
 
+
+#define SPI_MASTER      1u
+#define SPI_SLAVE       0u
+
 void USART_init(USART_TypeDef *usart_type, GPIO_TypeDef *port,
     uint8_t pin);
 
@@ -8,4 +12,4 @@ void Send_Byte(char *text, USART_TypeDef *usart_type,
     GPIO_TypeDef *port, uint8_t pin, float baud_rate, float clock_speed,
     float oversampling);
 
-void SPI_init(uint8_t spi_number, GPIO_TypeDef *port, uint8_t pin);
+void SPI_init(SPI_TypeDef *SPI_type, GPIO_TypeDef *port, uint8_t pin, uint8_t master_slave);
