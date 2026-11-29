@@ -143,4 +143,14 @@ void SPI_init(SPI_TypeDef *SPI_type,GPIO_TypeDef *port,
     SPI_type -> CR1 &= ~(1u << 7);
     SPI_type -> CR1 |= (bit_direction << 7);
 
+    // software slave management
+    // we set the SSM as 1 so that
+    // NSS input is controlled by SSI
+    // It can stay as master by setting the SSI bit as 1
+    // while the pin becomes 0 to select the peripheral
+    SPI_type -> CR1 |= (1u << 9);
+    SPI_type -> CR1 |= (1u << 8);
+
+    
+
 }
