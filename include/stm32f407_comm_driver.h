@@ -7,6 +7,15 @@
 #define MSB             0u
 #define LSB             1u
 
+#define DIVIDER_2       0b000u
+#define DIVIDER_4       0b001u
+#define DIVIDER_8       0b010u
+#define DIVIDER_16      0b011u
+#define DIVIDER_32      0b100u
+#define DIVIDER_64      0b101u
+#define DIVIDER_128     0b110u
+#define DIVIDER_256     0b111u
+
 void USART_init(USART_TypeDef *usart_type, GPIO_TypeDef *port,
     uint8_t pin);
 
@@ -17,4 +26,4 @@ void Send_Byte(char *text, USART_TypeDef *usart_type,
 
 void SPI_init(SPI_TypeDef *SPI_type,GPIO_TypeDef *port, 
     uint8_t pin, uint16_t master_slave, uint16_t data_frame_format,
-    uint16_t bit_direction);
+    uint16_t bit_direction, uint8_t clock_divider);
