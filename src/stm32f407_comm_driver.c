@@ -115,31 +115,20 @@ void SPI_init(SPI_TypeDef *SPI_type,GPIO_TypeDef *port,
 
     else return;
 
-    
-
-
-    if((SPI_type == SPI1) || (SPI_type == SPI2)){
-        GPIO_init(port,pin,GPIO_PORT_MODE_AF,GPIO_PORT_OUTPUT_TYPE_PP,
-        GPIO_PORT_OUTPUT_SPEED_HIGH,GPIO_PORT_PULLUP_PULLDOWN_NO,
-        GPIO_ALTERNATE_FUNC_AF5);
-    }
-
-    else{
-        GPIO_init(port,pin,GPIO_PORT_MODE_AF,GPIO_PORT_OUTPUT_TYPE_PP,
-        GPIO_PORT_OUTPUT_SPEED_HIGH,GPIO_PORT_PULLUP_PULLDOWN_NO,
-        GPIO_ALTERNATE_FUNC_AF6);
-    }
     uint16_t MASK_frame;
+
+    // master/slave selection
     SPI_type -> CR1 &= ~(1u << 2);
     SPI_type -> CR1 |= (master_slave << 2);
-
+    
+    // data frame format selection
     if(data_frame_format == 8) MASK_frame = (0 << 11);
     else if(data_frame_format == 16) MASK_frame = (1 << 11);
     else return;
-
     SPI_type -> CR1 &= ~(1u << 11);
     SPI_type -> CR1 |= MASK_frame;
 
+    // MSB first / LSB first
     SPI_type -> CR1 &= ~(1u << 7);
     SPI_type -> CR1 |= (bit_direction << 7);
 
@@ -151,6 +140,7 @@ void SPI_init(SPI_TypeDef *SPI_type,GPIO_TypeDef *port,
     SPI_type -> CR1 |= (1u << 9);
     SPI_type -> CR1 |= (1u << 8);
 
+    // clock divider
     SPI_type ->CR1 &= ~(0b111u << 3);
     SPI_type ->CR1 |= (clock_divider << 3);
 
