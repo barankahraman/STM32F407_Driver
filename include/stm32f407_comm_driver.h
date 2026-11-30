@@ -24,6 +24,6 @@ void Send_Byte(char *text, USART_TypeDef *usart_type,
     GPIO_TypeDef *port, uint8_t pin, float baud_rate, float clock_speed,
     float oversampling);
 
-void SPI_init(SPI_TypeDef *SPI_type,GPIO_TypeDef *port, 
-    uint8_t pin, uint16_t master_slave, uint16_t data_frame_format,
+void SPI_init(SPI_TypeDef *SPI_type, uint16_t master_slave, 
+    uint16_t data_frame_format,
     uint16_t bit_direction, uint8_t clock_divider);
