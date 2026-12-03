@@ -66,3 +66,4 @@ void GPIO_init(GPIO_TypeDef *port, uint8_t pin_number,
 
 void Output_pin_set(GPIO_TypeDef *port, uint8_t pin);
 
+void Output_pin_reset(GPIO_TypeDef *port, uint8_t pin);

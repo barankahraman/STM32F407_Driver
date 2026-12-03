@@ -31,7 +31,9 @@ int main(void){
     // SPI2 INITIALIZATION
     SPI_init(SPI2, SPI_MASTER, 8, MSB, DIVIDER_32, POLARITY_ZERO, PHASE_ZERO);
 
+    // Starting the communication with LCD
+    Output_pin_reset(GPIOB, 12); // selecting LCD
 
-    // 
+    Output_pin_reset(GPIOD, 1); // Sending command to LCD
     return 0;
 }
