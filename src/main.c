@@ -8,9 +8,14 @@ int main(void){
     GPIO_PORT_OUTPUT_SPEED_HIGH, GPIO_PORT_PULLUP_PULLDOWN_NO,
     GPIO_ALTERNATE_FUNC_AF5);
     // SPI2 NSS
-    GPIO_init(GPIOB, 12, GPIO_PORT_MODE_AF, GPIO_PORT_OUTPUT_TYPE_PP,
+    // PB13 setup has already enabled the GPIOB clock, 
+    // so you can preload CE high before making PB12 an output.
+    Output_pin_set(GPIOB, 12);
+    // We set PB12 high before configuring it as an output 
+    // so it starts in the deselected state.
+    GPIO_init(GPIOB, 12, GPIO_PORT_MODE_OUTPUT, GPIO_PORT_OUTPUT_TYPE_PP,
     GPIO_PORT_OUTPUT_SPEED_HIGH, GPIO_PORT_PULLUP_PULLDOWN_NO,
-    GPIO_ALTERNATE_FUNC_AF5);
+    GPIO_ALTERNATE_FUNC_NO);
     // SPI2 MOSI (ONLY MOSI BECAUSE LCD IS CONTROLLED)
     GPIO_init(GPIOB, 15, GPIO_PORT_MODE_AF, GPIO_PORT_OUTPUT_TYPE_PP,
     GPIO_PORT_OUTPUT_SPEED_HIGH, GPIO_PORT_PULLUP_PULLDOWN_NO,
@@ -26,5 +31,7 @@ int main(void){
     // SPI2 INITIALIZATION
     SPI_init(SPI2, SPI_MASTER, 8, MSB, DIVIDER_32, POLARITY_ZERO, PHASE_ZERO);
 
+
+    // 
     return 0;
 }

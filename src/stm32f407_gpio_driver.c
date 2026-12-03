@@ -65,3 +65,10 @@ void Output_pin_set(GPIO_TypeDef *port, uint8_t pin){
 
     port -> BSRR = (BIT_SET << pin);
 }
+
+void Output_pin_reset(GPIO_TypeDef *port, uint8_t pin){
+    GPIO_init(
+        port,pin,GPIO_PORT_MODE_OUTPUT,GPIO_PORT_OUTPUT_TYPE_PP,
+        GPIO_PORT_OUTPUT_SPEED_HIGH, GPIO_PORT_PULLUP_PULLDOWN_NO, GPIO_ALTERNATE_FUNC_NO);
+
+    port -> BSRR = ~(BIT_SET << pin);
