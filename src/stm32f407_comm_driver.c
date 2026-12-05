@@ -157,3 +157,8 @@ void SPI_init(SPI_TypeDef *SPI_type, uint16_t master_slave,
     SPI_type ->CR1 |= (1u << 6); 
 
 }
+
+void Nokia_5110_Comm(bool data_command, uint8_t byte){
+    if(data_command == COMMAND_5110) Nokia5110_LCD_SendCommand(byte);
+    else if(data_command == DATA_5110) Nokia5110_LCD_SendData(byte);
+}

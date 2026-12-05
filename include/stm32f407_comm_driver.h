@@ -1,5 +1,6 @@
 #include "stm32f407xx.h"
-
+#include <stdbool.h>
+#include "LCD_Driver.h"
 
 #define SPI_MASTER      1u
 #define SPI_SLAVE       0u
@@ -21,6 +22,8 @@
 
 #define PHASE_ZERO      0B0U
 #define PHASE_ONE       0B1U
+#define DATA_5110       1U
+#define COMMAND_5110    0U
 
 void USART_init(USART_TypeDef *usart_type, GPIO_TypeDef *port,
     uint8_t pin);
@@ -34,3 +37,5 @@ void SPI_init(SPI_TypeDef *SPI_type, uint16_t master_slave,
     uint16_t data_frame_format,
     uint16_t bit_direction, uint8_t clock_divider, 
     uint8_t clk_polarity,uint8_t clk_phase);
+
+void Nokia_5110_Comm(bool data_command, uint8_t byte);
