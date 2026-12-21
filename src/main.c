@@ -3,6 +3,11 @@
 
 int main(void){
     
+    // YOU SHOULD PUT EVERYTHING INSIDE THE Nokia LCD driver
+
+    // FIRST INITIALIZE THE LCD WITH SPI PINS
+    // AFTER THAT WRITE OR READ FROM IT
+
     // SPI2 CLOCK
     GPIO_init(GPIOB, 13, GPIO_PORT_MODE_AF, GPIO_PORT_OUTPUT_TYPE_PP,
     GPIO_PORT_OUTPUT_SPEED_HIGH, GPIO_PORT_PULLUP_PULLDOWN_NO,
@@ -32,8 +37,7 @@ int main(void){
     SPI_init(SPI2, SPI_MASTER, 8, MSB, DIVIDER_32, POLARITY_ZERO, PHASE_ZERO);
 
     // Starting the communication with LCD
-    Output_pin_reset(GPIOB, 12); // selecting LCD
 
-    Output_pin_reset(GPIOD, 1); // Sending command to LCD
-    return 0;
+    // Select the LCD
+
 }
