@@ -157,20 +157,3 @@ void SPI_init(SPI_TypeDef *SPI_type, uint16_t master_slave,
     SPI_type ->CR1 |= (1u << 6); 
 
 }
-
-void Nokia_5110_Comm(uint8_t pin_no_CS, bool data_command, bool addressing_mode, bool extended_instruction, uint8_t byte,
-uint8_t  address_of_x, uint8_t address_of_y, bool reset, int clk, bool chip_enable){
-
-    // x is from 0 to 83
-    // y is from 0 to 5
-
-    if(data_command == COMMAND_5110){
-
-    }
-
-    else if(data_command == DATA_5110){
-
-
-    }
-
-}

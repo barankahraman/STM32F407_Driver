@@ -72,3 +72,58 @@ void Output_pin_reset(GPIO_TypeDef *port, uint8_t pin){
         GPIO_PORT_OUTPUT_SPEED_HIGH, GPIO_PORT_PULLUP_PULLDOWN_NO, GPIO_ALTERNATE_FUNC_NO);
 
     port -> BSRR = ~(BIT_SET << pin);
+}
+
+// Desiging a delay function
+// using 24 bit down counter called SysTick
+
+// down counter decreases its value by every clock cycle
+
+// we have 16Mhz clock
+// One clock cycle takes 62.5 ns so we need 16000 clock cycles
+// to reach 1 ms, so up to 15999
+
+// SysTick has 4 registers
+// CTRL = Control and status register
+
+// LOAD = Reload value register
+// This register stores the value from which 
+// the counter starts counting down.
+// Its value remains unchanged during counting.
+
+// VAL = Current counter value register
+// This register contains the current value of the counter.
+
+// CALIB  = Calibration value register
+
+
+//CTRL REG:
+
+/*
+
+Bit	Name	    Purpose
+16	COUNTFLAG	Indicates that the counter 
+                has reached zero since the last read
+
+2	CLKSOURCE	Selects the clock source
+1	TICKINT	    Enables the SysTick interrupt
+0	ENABLE	    Enables the counter
+
+*/
+
+void Systick_init(void){
+    
+    SysTick -> CTRL = 0; // so that when it is called during counting
+                         // it refreshes everything
+    
+    SysTick -> LOAD = 15999U; // counts down every clock cycle
+    SysTick -> VAL = 0;
+/*
+    SysTick -> CTRL |= (1U << 2); // clk source is processor clock
+    SysTick -> CTRL |= (1U << 1); // an interrupt occurs
+    SysTick -> CTRL |= (1U << 0); // enable counter
+*/
+    SysTick -> CTRL = (1U << 2) | 
+                      (1U << 1) | 
+                      (1U << 0);
+}

@@ -1,6 +1,5 @@
 #include "stm32f407xx.h"
 #include <stdbool.h>
-#include "LCD_Driver.h"
 
 #define SPI_MASTER      1u
 #define SPI_SLAVE       0u
