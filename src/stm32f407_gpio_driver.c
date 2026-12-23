@@ -127,3 +127,38 @@ void Systick_init(void){
                       (1U << 1) | 
                       (1U << 0);
 }
+
+// now we need to keep track of how many ms has passed
+
+static volatile uint32_t ms_ticks = 0;
+// static keeps the variable private to this driver file
+// because it is not used inside a function and
+// it has a different purpose
+
+// it changes outside the main program's execution
+// because I increase it inside the interrupt
+// Without volatile, the loop could become an infinite loop 
+// because the compiler may reuse the outdated value.
+// tell the compiler that this variable can change unexpectedly 
+// and that it must perform each requested read.
+
+
+void SysTick_Handler(void){
+
+    ms_ticks++;
+}
+
+void delay_ms(uint32_t milliseconds){
+    
+    uint32_t current = ms_ticks;
+
+    while(ms_ticks - current < milliseconds){}
+    // reason of using < is that if processor misses the exact
+    // milliseconds then I have to wait for the ms
+    __WFI(); // wait for interrupt
+}
+
+// WFI stands for Wait For Interrupt.
+
+// that allows the processor to enter a low-power sleep state 
+// until an interrupt or another qualifying wake-up event occurs

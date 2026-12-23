@@ -4,6 +4,7 @@
 #include <stdio.h>
 
 int main(void){
+    /*
     Nokia_5110_LCD_Init(SPI1, GPIOA, 7, 
         NULL, NULL, GPIOA, 4, GPIOA, 5, GPIOB, 2);
 
@@ -23,5 +24,8 @@ int main(void){
 
     Nokia_5110_LCD_Send_Message(SPI1, 10101010, 
         LCD_DATA, GPIOB, 2, GPIOA, 4);
+
+        /*
+        
 }
 
