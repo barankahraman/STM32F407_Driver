@@ -143,7 +143,7 @@ static volatile uint32_t ms_ticks = 0;
 // and that it must perform each requested read.
 
 
-void SysTick_Handler(void){
+void SysTick_Handler(void){// startup  vector table
 
     ms_ticks++;
 }
@@ -152,13 +152,14 @@ void delay_ms(uint32_t milliseconds){
     
     uint32_t current = ms_ticks;
 
-    while(ms_ticks - current < milliseconds){}
-    // reason of using < is that if processor misses the exact
-    // milliseconds then I have to wait for the ms
-    __WFI(); // wait for interrupt
+    while(ms_ticks - current < milliseconds){
+        // reason of using < is that if processor misses the exact
+        // milliseconds then I have to wait for the ms
+        __WFI(); // wait for interrupt
+        // WFI stands for Wait For Interrupt.
+        // that allows the processor to enter a low-power sleep state 
+        // until an interrupt or another qualifying wake-up event occurs
+    }
 }
 
-// WFI stands for Wait For Interrupt.
 
-// that allows the processor to enter a low-power sleep state 
-// until an interrupt or another qualifying wake-up event occurs

@@ -24,8 +24,15 @@
 #define DATA_5110       1U
 #define COMMAND_5110    0U
 
-void USART_init(USART_TypeDef *usart_type, GPIO_TypeDef *port,
-    uint8_t pin);
+typedef struct{
+    USART_TypeDef   *usart_type;
+    GPIO_TypeDef    *port;
+    uint8_t         pin;            
+
+} Usart_Handle_t;
+
+
+void USART_init(Usart_Handle_t handle);
 
 
 void Send_Byte(char *text, USART_TypeDef *usart_type, 
@@ -37,7 +44,9 @@ void SPI_init(SPI_TypeDef *SPI_type, uint16_t master_slave,
     uint16_t bit_direction, uint8_t clock_divider, 
     uint8_t clk_polarity,uint8_t clk_phase);
 
-void Nokia_5110_Comm(uint8_t pin_no_CS, bool data_command, bool addressing_mode, bool extended_instruction, uint8_t byte,
-uint8_t  address_of_x, uint8_t address_of_y, bool reset, int clk, bool chip_enable);
+void Nokia_5110_Comm(uint8_t pin_no_CS, bool data_command, 
+    bool addressing_mode, bool extended_instruction, uint8_t byte,
+    uint8_t  address_of_x, uint8_t address_of_y, bool reset, int clk, 
+    bool chip_enable);
 
 // PD is always 0 (which means chip is active)

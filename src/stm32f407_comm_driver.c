@@ -1,18 +1,19 @@
 #include "stm32f407_comm_driver.h"
 #include "stm32f407_gpio_driver.h"
 
-void USART_init(USART_TypeDef *usart_type, GPIO_TypeDef *port,
-    uint8_t pin){
+void USART_init(Usart_Handle_t handle){
 
-    if((usart_type == USART1) || (usart_type == USART2) || (usart_type == USART3)){
+    if((handle.usart_type == USART1) || (handle.usart_type == USART2) || 
+    (handle.usart_type == USART3)){
         
-        GPIO_init(port,pin,GPIO_PORT_MODE_AF,GPIO_PORT_OUTPUT_TYPE_PP, 
+        GPIO_init(handle.port,handle.pin,GPIO_PORT_MODE_AF,GPIO_PORT_OUTPUT_TYPE_PP, 
             GPIO_PORT_OUTPUT_SPEED_HIGH, GPIO_PORT_PULLUP_PULLDOWN_NO,
             GPIO_ALTERNATE_FUNC_AF7);
     }
-    else if((usart_type == UART4) || (usart_type == UART5) || (usart_type == USART6)){
+    else if((handle.usart_type == UART4) || (handle.usart_type == UART5) || 
+    (handle.usart_type == USART6)){
         
-        GPIO_init(port,pin,GPIO_PORT_MODE_AF,GPIO_PORT_OUTPUT_TYPE_PP, 
+        GPIO_init(handle.port,handle.pin,GPIO_PORT_MODE_AF,GPIO_PORT_OUTPUT_TYPE_PP, 
             GPIO_PORT_OUTPUT_SPEED_HIGH, GPIO_PORT_PULLUP_PULLDOWN_NO,
             GPIO_ALTERNATE_FUNC_AF8);
     }
@@ -20,27 +21,28 @@ void USART_init(USART_TypeDef *usart_type, GPIO_TypeDef *port,
 
     int usart_mask;
 
-    if((usart_type == USART1) || (usart_type == USART6)){
-        if(usart_type == USART1){
+    if((handle.usart_type == USART1) || (handle.usart_type == USART6)){
+        if(handle.usart_type == USART1){
             usart_mask = (1u << 4);
         }
-        else if(usart_type == USART6){
+        else if(handle.usart_type == USART6){
             usart_mask = (1u << 5);
         }
         RCC -> APB2ENR |= usart_mask;
     }
 
-    else if((usart_type == USART2) || (usart_type == USART3) || (usart_type == UART4) || (usart_type == UART5)){
-        if(usart_type == USART2){
+    else if((handle.usart_type == USART2) || (handle.usart_type == USART3) || 
+    (handle.usart_type == UART4) || (handle.usart_type == UART5)){
+        if(handle.usart_type == USART2){
             usart_mask = (1u << 17);
         }
-        else if(usart_type == USART3){
+        else if(handle.usart_type == USART3){
             usart_mask = (1u << 18);
         }
-        else if(usart_type == UART4){
+        else if(handle.usart_type == UART4){
             usart_mask = (1u << 19);
         }
-        else if(usart_type == UART5){
+        else if(handle.usart_type == UART5){
             usart_mask = (1u << 20);
         }
         
