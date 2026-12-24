@@ -29,7 +29,7 @@ typedef struct{
     USART_TypeDef   *usart_type;
     GPIO_TypeDef    *port;
     uint8_t         pin;
-    float           baudrate;
+    float           baud_rate;
     float           clock_speed;
     float           oversampling;
     char            *text;

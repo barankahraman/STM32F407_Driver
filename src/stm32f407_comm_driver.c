@@ -126,29 +126,29 @@ void SPI_init(SPI_Handle_t handle){
 
     // MSB first / LSB first
     handle.SPI_type -> CR1 &= ~(1u << 7);
-    SPI_type -> CR1 |= (handle.bit_direction << 7);
+    handle.SPI_type -> CR1 |= (handle.bit_direction << 7);
 
     // software slave management
     // we set the SSM as 1 so that
     // NSS input is controlled by SSI
     // It can stay as master by setting the SSI bit as 1
     // while the pin becomes 0 to select the peripheral
-    SPI_type -> CR1 |= (1u << 9);
-    SPI_type -> CR1 |= (1u << 8);
+    handle.SPI_type -> CR1 |= (1u << 9);
+    handle.SPI_type -> CR1 |= (1u << 8);
 
     // clock divider
-    SPI_type ->CR1 &= ~(0b111u << 3);
-    SPI_type ->CR1 |= (handle.clock_divider << 3);
+    handle.SPI_type ->CR1 &= ~(0b111u << 3);
+    handle.SPI_type ->CR1 |= (handle.clock_divider << 3);
 
     // clock polarity
-    SPI_type -> CR1 &= ~(1u << 1);
-    SPI_type -> CR1 |= (handle.clk_polarity << 1);
+    handle.SPI_type -> CR1 &= ~(1u << 1);
+    handle.SPI_type -> CR1 |= (handle.clk_polarity << 1);
 
     // clock phase
-    SPI_type -> CR1 &= ~(1u << 0);
-    SPI_type -> CR1 |= (handle.clk_phase << 0);
+    handle.SPI_type -> CR1 &= ~(1u << 0);
+    handle.SPI_type -> CR1 |= (handle.clk_phase << 0);
 
     // peripheral enabled
-    SPI_type ->CR1 |= (1u << 6); 
+    handle.SPI_type ->CR1 |= (1u << 6); 
 
 }
