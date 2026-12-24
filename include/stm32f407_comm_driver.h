@@ -24,20 +24,23 @@
 #define DATA_5110       1U
 #define COMMAND_5110    0U
 
+
+
+
+
 typedef struct{
     USART_TypeDef   *usart_type;
     GPIO_TypeDef    *port;
-    uint8_t         pin;            
-
+    uint8_t         pin;
+    float           baudrate;
+    float           clock_speed;
+    float           oversampling;
+    char            *text;
 } Usart_Handle_t;
-
 
 void USART_init(Usart_Handle_t handle);
 
-
-void Send_Byte(char *text, USART_TypeDef *usart_type, 
-    GPIO_TypeDef *port, uint8_t pin, float baud_rate, float clock_speed,
-    float oversampling);
+void Send_Byte_Usart(Usart_Handle_t handle);
 
 void SPI_init(SPI_TypeDef *SPI_type, uint16_t master_slave, 
     uint16_t data_frame_format,

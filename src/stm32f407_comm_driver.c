@@ -51,34 +51,32 @@ void USART_init(Usart_Handle_t handle){
 }
 
 
-void Send_Byte(char *text, USART_TypeDef *usart_type, 
-    GPIO_TypeDef *port, uint8_t pin, float baud_rate, 
-    float clock_speed, float oversampling){
+void Send_Byte_Usart(Usart_Handle_t handle){
 
-    USART_init(usart_type,port,pin);
+    USART_init(handle);
     float USART_DIV;
 
-    USART_DIV = ((clock_speed / oversampling)/baud_rate);
+    USART_DIV = ((handle.clock_speed / handle.oversampling)/handle.baud_rate);
 
     uint32_t usart_mantissa = (int) USART_DIV;
     float usart_fraction = USART_DIV - ((float)usart_mantissa);
-    usart_fraction = (int)((usart_fraction * oversampling) + 0.5);
-    if(usart_fraction == oversampling) {usart_mantissa++; usart_fraction = 0;}
-    usart_type ->BRR = ((usart_mantissa << 4) | ((int) usart_fraction << 0));
+    usart_fraction = (int)((usart_fraction * handle.oversampling) + 0.5);
+    if(usart_fraction == handle.oversampling) {usart_mantissa++; usart_fraction = 0;}
+    handle.usart_type ->BRR = ((usart_mantissa << 4) | ((int) usart_fraction << 0));
     // BRR should not be "OR"ed because we do not want previous values from
     // the previous transmission
     
-    if(oversampling == 8.0) usart_type -> CR1 |= (1<<15);
-    else usart_type ->CR1 &= ~(1u << 15);
+    if(handle.oversampling == 8.0) handle.usart_type -> CR1 |= (1<<15);
+    else handle.usart_type ->CR1 &= ~(1u << 15);
 
-    usart_type -> CR1 |= (1 << 3);
-    usart_type -> CR1 |= (1 << 13);
+    handle.usart_type -> CR1 |= (1 << 3);
+    handle.usart_type -> CR1 |= (1 << 13);
 
 
-    while(*text != '\0'){
-        while(!((usart_type ->SR) & (1 << 7))){}
-        usart_type -> DR = *text;
-        text++;
+    while(*(handle.text) != '\0'){
+        while(!((handle.usart_type ->SR) & (1 << 7))){}
+        handle.usart_type -> DR = *(handle.text);
+        (handle.text)++;
     }
 
 
