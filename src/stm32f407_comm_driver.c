@@ -78,14 +78,9 @@ void Send_Byte_Usart(Usart_Handle_t handle){
         handle.usart_type -> DR = *(handle.text);
         (handle.text)++;
     }
-
-
 }
 
-void SPI_init(SPI_TypeDef *SPI_type, uint16_t master_slave, 
-    uint16_t data_frame_format,
-    uint16_t bit_direction, uint8_t clock_divider, 
-    uint8_t clk_polarity,uint8_t clk_phase){
+void SPI_init(SPI_Handle_t handle){
     // SPI (Serial Peripheral Interface): Like UART, it sends data one bit at a time. The main difference
     // is that SPI has a separate-clock wire. STM32 generates the clock, 
     // and the other chip uses it to know when to read each bit. 
@@ -102,15 +97,15 @@ void SPI_init(SPI_TypeDef *SPI_type, uint16_t master_slave,
     // SPI2_MOSI = PB15, AF5
     // SPI2_NSS = PB12, AF5
 
-    if(SPI_type == SPI1){
+    if(handle.SPI_type == SPI1){
         RCC -> APB2ENR |= (1u << 12);
     }
 
-    else if(SPI_type == SPI2){
+    else if(handle.SPI_type == SPI2){
         RCC -> APB1ENR |= (1u << 14);
     }
 
-    else if(SPI_type == SPI3){
+    else if(handle.SPI_type == SPI3){
         RCC -> APB1ENR |= (1u << 15);
     }
 
@@ -119,19 +114,19 @@ void SPI_init(SPI_TypeDef *SPI_type, uint16_t master_slave,
     uint16_t MASK_frame;
 
     // master/slave selection
-    SPI_type -> CR1 &= ~(1u << 2);
-    SPI_type -> CR1 |= (master_slave << 2);
+    handle.SPI_type -> CR1 &= ~(1u << 2);
+    handle.SPI_type -> CR1 |= (handle.master_slave << 2);
     
     // data frame format selection
-    if(data_frame_format == 8) MASK_frame = (0 << 11);
-    else if(data_frame_format == 16) MASK_frame = (1 << 11);
+    if(handle.data_frame_format == 8) MASK_frame = (0 << 11);
+    else if(handle.data_frame_format == 16) MASK_frame = (1 << 11);
     else return;
-    SPI_type -> CR1 &= ~(1u << 11);
-    SPI_type -> CR1 |= MASK_frame;
+    handle.SPI_type -> CR1 &= ~(1u << 11);
+    handle.SPI_type -> CR1 |= MASK_frame;
 
     // MSB first / LSB first
-    SPI_type -> CR1 &= ~(1u << 7);
-    SPI_type -> CR1 |= (bit_direction << 7);
+    handle.SPI_type -> CR1 &= ~(1u << 7);
+    SPI_type -> CR1 |= (handle.bit_direction << 7);
 
     // software slave management
     // we set the SSM as 1 so that
@@ -143,15 +138,15 @@ void SPI_init(SPI_TypeDef *SPI_type, uint16_t master_slave,
 
     // clock divider
     SPI_type ->CR1 &= ~(0b111u << 3);
-    SPI_type ->CR1 |= (clock_divider << 3);
+    SPI_type ->CR1 |= (handle.clock_divider << 3);
 
     // clock polarity
     SPI_type -> CR1 &= ~(1u << 1);
-    SPI_type -> CR1 |= (clk_polarity << 1);
+    SPI_type -> CR1 |= (handle.clk_polarity << 1);
 
     // clock phase
     SPI_type -> CR1 &= ~(1u << 0);
-    SPI_type -> CR1 |= (clk_phase << 0);
+    SPI_type -> CR1 |= (handle.clk_phase << 0);
 
     // peripheral enabled
     SPI_type ->CR1 |= (1u << 6); 

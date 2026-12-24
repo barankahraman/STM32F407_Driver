@@ -25,9 +25,6 @@
 #define COMMAND_5110    0U
 
 
-
-
-
 typedef struct{
     USART_TypeDef   *usart_type;
     GPIO_TypeDef    *port;
@@ -42,10 +39,17 @@ void USART_init(Usart_Handle_t handle);
 
 void Send_Byte_Usart(Usart_Handle_t handle);
 
-void SPI_init(SPI_TypeDef *SPI_type, uint16_t master_slave, 
-    uint16_t data_frame_format,
-    uint16_t bit_direction, uint8_t clock_divider, 
-    uint8_t clk_polarity,uint8_t clk_phase);
+typedef struct{
+    SPI_TypeDef     *SPI_type;
+    uint16_t        master_slave;
+    uint16_t        data_frame_format;
+    uint16_t        bit_direction;
+    uint8_t         clock_divider;
+    uint8_t         clk_polarity;
+    uint8_t         clk_phase;
+} SPI_Handle_t;
+
+void SPI_init(SPI_Handle_t handle);
 
 void Nokia_5110_Comm(uint8_t pin_no_CS, bool data_command, 
     bool addressing_mode, bool extended_instruction, uint8_t byte,
