@@ -21,8 +21,10 @@
 
 #define PHASE_ZERO      0B0U
 #define PHASE_ONE       0B1U
+
 #define DATA_5110       1U
 #define COMMAND_5110    0U
+
 
 
 typedef struct{
@@ -41,6 +43,19 @@ void Send_Byte_Usart(Usart_Handle_t handle);
 
 typedef struct{
     SPI_TypeDef     *SPI_type;
+    
+    GPIO_TypeDef    *clk_port;
+    uint8_t         clk_pin;
+
+    GPIO_TypeDef    *MOSI_port;
+    uint8_t         MOSI_pin;
+
+    GPIO_TypeDef    *MISO_port;
+    uint8_t         MISO_pin;
+
+    GPIO_TypeDef    *CS_port;
+    uint8_t         CS_pin;
+    
     uint16_t        master_slave;
     uint16_t        data_frame_format;
     uint16_t        bit_direction;
@@ -51,9 +66,18 @@ typedef struct{
 
 void SPI_init(SPI_Handle_t handle);
 
-void Nokia_5110_Comm(uint8_t pin_no_CS, bool data_command, 
-    bool addressing_mode, bool extended_instruction, uint8_t byte,
-    uint8_t  address_of_x, uint8_t address_of_y, bool reset, int clk, 
-    bool chip_enable);
+typedef struct{
+    SPI_TypeDef SPI_type;
+    bool        data_or_command;
+    bool        vertical_horizontal_addressing;
+    bool        extenden_instruction;
+    bool        byte_to_send;
+    uint8_t     address_of_x;
+    uint8_t     address_of_y;
+    bool        reset;
+    
+} Nokia_5110_Comm_Handle_t;
+
+void Nokia_5110_Comm(Nokia_5110_Comm_Handle_t handle);
 
 // PD is always 0 (which means chip is active)

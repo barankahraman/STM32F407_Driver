@@ -1,5 +1,6 @@
 #include "stm32f407_comm_driver.h"
 #include "stm32f407_gpio_driver.h"
+#include <stdio.h>
 
 void USART_init(Usart_Handle_t handle){
 
@@ -97,19 +98,42 @@ void SPI_init(SPI_Handle_t handle){
     // SPI2_MOSI = PB15, AF5
     // SPI2_NSS = PB12, AF5
 
+   uint32_t alternate_function_mask;
+
     if(handle.SPI_type == SPI1){
         RCC -> APB2ENR |= (1u << 12);
+        alternate_function_mask = GPIO_ALTERNATE_FUNC_AF5;
     }
 
     else if(handle.SPI_type == SPI2){
         RCC -> APB1ENR |= (1u << 14);
+        alternate_function_mask = GPIO_ALTERNATE_FUNC_AF5;
     }
 
     else if(handle.SPI_type == SPI3){
         RCC -> APB1ENR |= (1u << 15);
+        alternate_function_mask = GPIO_ALTERNATE_FUNC_AF6;
     }
 
     else return;
+
+    // clock port initialization
+    GPIO_init(handle.clk_port, handle.clk_pin,GPIO_PORT_MODE_AF,
+        GPIO_PORT_OUTPUT_TYPE_PP, GPIO_PORT_OUTPUT_SPEED_HIGH,
+        GPIO_PORT_PULLUP_PULLDOWN_NO, alternate_function_mask);
+    
+    GPIO_init(handle.MOSI_port, handle.MOSI_pin,GPIO_PORT_MODE_AF,
+        GPIO_PORT_OUTPUT_TYPE_PP, GPIO_PORT_OUTPUT_SPEED_HIGH,
+        GPIO_PORT_PULLUP_PULLDOWN_NO, alternate_function_mask);
+    if(handle.MISO_port != NULL){
+        GPIO_init(handle.MISO_port, handle.MISO_pin,GPIO_PORT_MODE_AF,
+            GPIO_PORT_OUTPUT_TYPE_PP, GPIO_PORT_OUTPUT_SPEED_HIGH,
+            GPIO_PORT_PULLUP_PULLDOWN_NO, alternate_function_mask);
+    }
+    GPIO_init(handle.CS_port, handle.CS_pin,GPIO_PORT_MODE_AF,
+        GPIO_PORT_OUTPUT_TYPE_PP, GPIO_PORT_OUTPUT_SPEED_HIGH,
+        GPIO_PORT_PULLUP_PULLDOWN_NO, alternate_function_mask);
+    
 
     uint16_t MASK_frame;
 
@@ -118,8 +142,8 @@ void SPI_init(SPI_Handle_t handle){
     handle.SPI_type -> CR1 |= (handle.master_slave << 2);
     
     // data frame format selection
-    if(handle.data_frame_format == 8) MASK_frame = (0 << 11);
-    else if(handle.data_frame_format == 16) MASK_frame = (1 << 11);
+    if(handle.data_frame_format == 8) MASK_frame &= ~(1u << 11);
+    else if(handle.data_frame_format == 16) MASK_frame |= (1u << 11);
     else return;
     handle.SPI_type -> CR1 &= ~(1u << 11);
     handle.SPI_type -> CR1 |= MASK_frame;
@@ -152,3 +176,4 @@ void SPI_init(SPI_Handle_t handle){
     handle.SPI_type ->CR1 |= (1u << 6); 
 
 }
+
