@@ -130,9 +130,6 @@ void SPI_init(SPI_Handle_t handle){
             GPIO_PORT_OUTPUT_TYPE_PP, GPIO_PORT_OUTPUT_SPEED_HIGH,
             GPIO_PORT_PULLUP_PULLDOWN_NO, alternate_function_mask);
     }
-    GPIO_init(handle.CS_port, handle.CS_pin,GPIO_PORT_MODE_AF,
-        GPIO_PORT_OUTPUT_TYPE_PP, GPIO_PORT_OUTPUT_SPEED_HIGH,
-        GPIO_PORT_PULLUP_PULLDOWN_NO, alternate_function_mask);
     
 
     uint16_t MASK_frame;

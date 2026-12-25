@@ -52,9 +52,6 @@ typedef struct{
 
     GPIO_TypeDef    *MISO_port;
     uint8_t         MISO_pin;
-
-    GPIO_TypeDef    *CS_port;
-    uint8_t         CS_pin;
     
     uint16_t        master_slave;
     uint16_t        data_frame_format;
@@ -66,18 +63,4 @@ typedef struct{
 
 void SPI_init(SPI_Handle_t handle);
 
-typedef struct{
-    SPI_TypeDef SPI_type;
-    bool        data_or_command;
-    bool        vertical_horizontal_addressing;
-    bool        extenden_instruction;
-    bool        byte_to_send;
-    uint8_t     address_of_x;
-    uint8_t     address_of_y;
-    bool        reset;
-    
-} Nokia_5110_Comm_Handle_t;
 
-void Nokia_5110_Comm(Nokia_5110_Comm_Handle_t handle);
-
-// PD is always 0 (which means chip is active)
